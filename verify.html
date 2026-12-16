@@ -15,7 +15,7 @@ function find(c){c=c.trim().toLowerCase();for(var k in DATA.records)if(k.toLower
 function show(c){out.innerHTML="";if(!c)return;if(!DATA){out.innerHTML='<div class="e">Could not load the records. Open this page from your website address, not from a local file.</div>';return}
 var f=find(c);if(!f){out.innerHTML='<div class="e"><b>Not found.</b> No certificate with number “'+esc(c)+'” was issued.</div>';return}
 var r=f[1],h='<div class="ok"><b>✔ Certificate verified</b></div><div class="cd">';if(r.photo)h+='<img src="'+r.photo+'" alt="">';
-h+='<table><tr><th>Certificate no.</th><td>'+esc(f[0])+'</td></tr>';for(var k in L){if(r[k]!==undefined&&r[k]!=="")h+='<tr><th>'+L[k]+'</th><td>'+esc(r[k])+'</td></tr>'}out.innerHTML=h+'</table></div>'}
+h+='<table><tr><th>Certificate no.</th><td>'+esc(f[0])+'</td></tr>';for(var k in L){if(r[k]!==undefined&&r[k]!=="")h+='<tr><th>'+L[k]+'</th><td>'+esc(r[k])+'</td></tr>'}if(r.details)for(var d in r.details){if(String(r.details[d]).trim())h+='<tr><th>'+esc(d)+'</th><td>'+esc(r.details[d])+'</td></tr>'}out.innerHTML=h+'</table></div>'}
 document.getElementById("f").onsubmit=function(e){e.preventDefault();show(inp.value)};
 var p=new URLSearchParams(location.search).get("c")||decodeURIComponent(location.hash.slice(1));if(p)inp.value=p;
 fetch("records.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){DATA=d}).catch(function(){}).then(function(){show(p)});
